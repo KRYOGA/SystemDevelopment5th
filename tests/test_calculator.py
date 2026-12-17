@@ -107,6 +107,22 @@ class TestAddition:
         # Assert
         assert result == pytest.approx(expected)
 
+    # Added to verify that both range endpoints are accepted.
+    def test_add_range_endpoints(self):
+        """Both ends of the input range are valid."""
+        calc = Calculator()
+
+        result = calc.add(-1_000_000, 1_000_000)
+
+        assert result == 0
+
+    # Added to catch a missing upper bound check on the second argument.
+    def test_add_second_input_above_upper_limit(self):
+        calc = Calculator()
+
+        with pytest.raises(InvalidInputException):
+            calc.add(-1, 1_000_001)
+
     def test_add_above_upper_limit(self):
         """Reject an input above the upper limit."""
         # Arrange
@@ -147,6 +163,20 @@ class TestSubtraction:
         # Assert
         assert result == expected
 
+    # Added to catch a missing upper bound check on the first argument.
+    def test_subtract_first_input_above_upper_limit(self):
+        calc = Calculator()
+
+        with pytest.raises(InvalidInputException):
+            calc.subtract(1_000_001, 1)
+
+    # Added to catch a missing lower bound check on the second argument.
+    def test_subtract_second_input_below_lower_limit(self):
+        calc = Calculator()
+
+        with pytest.raises(InvalidInputException):
+            calc.subtract(-1, -1_000_001)
+
 
 class TestMultiplication:
     """Tests for the multiply method."""
@@ -165,6 +195,20 @@ class TestMultiplication:
         # Assert
         assert result == expected
 
+    # Added to catch a missing lower bound check on the first argument.
+    def test_multiply_first_input_below_lower_limit(self):
+        calc = Calculator()
+
+        with pytest.raises(InvalidInputException):
+            calc.multiply(-1_000_001, 0)
+
+    # Added to catch a missing upper bound check on the second argument.
+    def test_multiply_second_input_above_upper_limit(self):
+        calc = Calculator()
+
+        with pytest.raises(InvalidInputException):
+            calc.multiply(0, 1_000_001)
+
 
 class TestDivision:
     """Tests for the divide method."""
@@ -182,6 +226,20 @@ class TestDivision:
 
         # Assert
         assert result == expected
+
+    # Added to catch a missing upper bound check on the first argument.
+    def test_divide_first_input_above_upper_limit(self):
+        calc = Calculator()
+
+        with pytest.raises(InvalidInputException):
+            calc.divide(1_000_001, 2)
+
+    # Added to catch a missing lower bound check on the second argument.
+    def test_divide_second_input_below_lower_limit(self):
+        calc = Calculator()
+
+        with pytest.raises(InvalidInputException):
+            calc.divide(1, -1_000_001)
 
     def test_divide_by_zero(self):
         """Reject a zero denominator."""
