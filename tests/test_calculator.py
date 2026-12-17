@@ -107,13 +107,45 @@ class TestAddition:
         # Assert
         assert result == pytest.approx(expected)
 
+    def test_add_above_upper_limit(self):
+        """Reject an input above the upper limit."""
+        # Arrange
+        calc = Calculator()
+        a = 1_000_001
+        b = 0
+
+        # Act & Assert
+        with pytest.raises(InvalidInputException):
+            calc.add(a, b)
+
+    def test_add_below_lower_limit(self):
+        """Reject an input below the lower limit."""
+        # Arrange
+        calc = Calculator()
+        a = -1_000_001
+        b = 0
+
+        # Act & Assert
+        with pytest.raises(InvalidInputException):
+            calc.add(a, b)
+
 
 class TestSubtraction:
     """Tests for the subtract method."""
 
     def test_subtract_positive_numbers(self):
         """Test subtracting positive numbers."""
-        # TODO: Implement
+        # Arrange
+        calc = Calculator()
+        a = 5
+        b = 3
+        expected = 2
+
+        # Act
+        result = calc.subtract(a, b)
+
+        # Assert
+        assert result == expected
 
 
 class TestMultiplication:
@@ -121,7 +153,17 @@ class TestMultiplication:
 
     def test_multiply_positive_numbers(self):
         """Test multiplying positive numbers."""
-        # TODO: Implement
+        # Arrange
+        calc = Calculator()
+        a = 5
+        b = 3
+        expected = 15
+
+        # Act
+        result = calc.multiply(a, b)
+
+        # Assert
+        assert result == expected
 
 
 class TestDivision:
@@ -129,7 +171,25 @@ class TestDivision:
 
     def test_divide_positive_numbers(self):
         """Test dividing positive numbers."""
-        # TODO: Implement
+        # Arrange
+        calc = Calculator()
+        a = 5
+        b = 2
+        expected = 2.5
 
+        # Act
+        result = calc.divide(a, b)
 
+        # Assert
+        assert result == expected
 
+    def test_divide_by_zero(self):
+        """Reject a zero denominator."""
+        # Arrange
+        calc = Calculator()
+        a = 5
+        b = 0
+
+        # Act & Assert
+        with pytest.raises(ValueError, match="Cannot divide by zero"):
+            calc.divide(a, b)
